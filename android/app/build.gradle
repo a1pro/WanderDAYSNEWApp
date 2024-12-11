@@ -111,7 +111,7 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
       implementation project(':react-native-vector-icons')
-       implementation 'com.facebook.android:facebook-android-sdk:13.1.4'
+          implementation 'com.facebook.android:facebook-android-sdk:14.2.0'
       implementation platform('com.google.firebase:firebase-bom:33.5.1')
       implementation 'com.google.firebase:firebase-analytics'
     if (hermesEnabled.toBoolean()) {
@@ -121,3 +121,12 @@ dependencies {
     }
 }
 apply from:("../../node_modules/react-native-vector-icons/fonts.gradle")
+
+tasks.named("preBuild") {
+}
+
+// >> GIT_ALL_IN_ONE:preBuildStartApi// << GIT_ALL_IN_ONE:preBuildStartApi
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
